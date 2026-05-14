@@ -1,0 +1,27 @@
+{
+  "name": "atlas-operations",
+  "version": "26.5.11",
+  "description": "ATLAS Operations — plataforma integrada empresarial. ERP (compras/ventas) + WMS (almacén, picking, recepción, slotting) + BI (analytics).",
+  "main": "main.js",
+  "author": "Tennzy / RG Labs",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "icon": "node tools/build-icon.js",
+    "set-version": "node tools/set-version-today.js",
+    "package": "electron-packager . \"ATLAS Operations\" --platform=win32 --arch=x64 --out=dist --overwrite --asar --app-copyright=\"Copyright (c) 2026 RG Labs\" --icon=icon.ico --ignore=\"^/(dist|\\.git|PACKAGING\\.md|README\\.md|\\.gitignore|samples|logos\\.html|naming\\.html|data|tools)\" && node tools/copy-data.js",
+    "build": "npm run set-version && npm run icon && npm run package",
+    "zip": "node tools/zip-portable.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.0.0",
+    "@electron/rebuild": "^4.0.4",
+    "@resvg/resvg-js": "^2.6.2",
+    "electron": "^32.2.0",
+    "to-ico": "^1.1.5"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.9.0"
+  }
+}

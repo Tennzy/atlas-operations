@@ -1,0 +1,41 @@
+# ====== Dependencias ======
+node_modules/
+
+# ====== Build / packaging ======
+dist/
+*.tsbuildinfo
+
+# ====== Datos locales (DB del usuario, NO subir nunca) ======
+data/atlas.db
+data/atlas.db-shm
+data/atlas.db-wal
+data/backups/
+
+# ====== Diseño exploratorio (ya volcado en design-pack/) ======
+design-pack.zip
+
+# ====== Logs ======
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ====== Editor / OS ======
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ====== Temporales y locales ======
+*.tmp
+*.local
+.env
+.env.local
+.env.*.local
+
+# ====== Otros ======
+*.bak
+*.backup-pre-redesign

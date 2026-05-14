@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATLAS Operations · Plataforma integrada ERP · WMS · BI</title>
+  <meta name="description" content="ATLAS Operations: plataforma integrada empresarial. ERP (compras/ventas) + SGA (almacén, picking, recepción, slotting) + Analytics. Multi-rol, importación Excel, optimización A*+2-opt.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:;">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===================== LOGIN ===================== -->
+<div id="login" class="login-screen hidden">
+  <div class="login-card">
+    <div class="login-brand">
+      <svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
+        <defs>
+          <linearGradient id="lgAtlas" x1="0" y1="0" x2="0.85" y2="1">
+            <stop offset="0%" stop-color="#ff8060"/><stop offset="55%" stop-color="#ff5a30"/><stop offset="100%" stop-color="#c1290e"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="60" height="60" rx="13" fill="url(#lgAtlas)"/>
+        <path d="M2 14 a13 13 0 0 1 13 -12 h34 a13 13 0 0 1 13 12 v6 H2 z" fill="#fff" opacity="0.10"/>
+        <g stroke="#0b0d10" stroke-width="1.2" opacity="0.45">
+          <line x1="32" y1="32" x2="32" y2="14"/><line x1="32" y1="32" x2="48" y2="22"/>
+          <line x1="32" y1="32" x2="48" y2="42"/><line x1="32" y1="32" x2="32" y2="50"/>
+          <line x1="32" y1="32" x2="16" y2="42"/><line x1="32" y1="32" x2="16" y2="22"/>
+        </g>
+        <polygon points="32,22 41,27 41,37 32,42 23,37 23,27" fill="#0b0d10"/>
+        <circle cx="32" cy="14" r="2.6" fill="#0b0d10"/><circle cx="48" cy="22" r="2.6" fill="#0b0d10"/>
+        <circle cx="48" cy="42" r="2.6" fill="#0b0d10"/><circle cx="32" cy="50" r="2.6" fill="#0b0d10"/>
+        <circle cx="16" cy="42" r="2.6" fill="#0b0d10"/><circle cx="16" cy="22" r="2.6" fill="#0b0d10"/>
+        <circle cx="32" cy="32" r="3" fill="#fff"/><circle cx="32" cy="32" r="1.5" fill="#c1290e"/>
+      </svg>
+      <div>
+        <div class="login-brand-name">ATLAS <em>Operations</em></div>
+        <div class="login-brand-tag">ERP · WMS · BI · Analytics</div>
+      </div>
+    </div>
+    <div id="login-body"></div>
+  </div>
+  <div class="login-foot">© 2026 RG Labs · Tarragona</div>
+</div>
+
+<!-- ===================== SPLASH ===================== -->
+<div id="splash" class="splash">
+  <div class="splash-card">
+    <div class="splash-logo">
+      <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+        <defs>
+          <linearGradient id="spAtlas" x1="0" y1="0" x2="0.85" y2="1">
+            <stop offset="0%" stop-color="#ff8060"/><stop offset="55%" stop-color="#ff5a30"/><stop offset="100%" stop-color="#c1290e"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="60" height="60" rx="13" fill="url(#spAtlas)"/>
+        <path d="M2 14 a13 13 0 0 1 13 -12 h34 a13 13 0 0 1 13 12 v6 H2 z" fill="#fff" opacity="0.10"/>
+        <g stroke="#0b0d10" stroke-width="1.2" opacity="0.45">
+          <line x1="32" y1="32" x2="32" y2="14"/><line x1="32" y1="32" x2="48" y2="22"/>
+          <line x1="32" y1="32" x2="48" y2="42"/><line x1="32" y1="32" x2="32" y2="50"/>
+          <line x1="32" y1="32" x2="16" y2="42"/><line x1="32" y1="32" x2="16" y2="22"/>
+        </g>
+        <polygon points="32,22 41,27 41,37 32,42 23,37 23,27" fill="#0b0d10"/>
+        <circle cx="32" cy="14" r="2.6" fill="#0b0d10"/><circle cx="48" cy="22" r="2.6" fill="#0b0d10"/>
+        <circle cx="48" cy="42" r="2.6" fill="#0b0d10"/><circle cx="32" cy="50" r="2.6" fill="#0b0d10"/>
+        <circle cx="16" cy="42" r="2.6" fill="#0b0d10"/><circle cx="16" cy="22" r="2.6" fill="#0b0d10"/>
+        <circle cx="32" cy="32" r="3" fill="#fff"/><circle cx="32" cy="32" r="1.5" fill="#c1290e"/>
+      </svg>
+    </div>
+    <div class="splash-title">ATLAS <span>Operations</span></div>
+    <div class="splash-tag">ERP · WMS · BI · <span id="splash-version">V—</span></div>
+    <div class="splash-bar"><div class="splash-bar-fill" id="splash-bar-fill"></div></div>
+    <div class="splash-status" id="splash-status">Inicializando módulos…</div>
+  </div>
+  <div class="splash-foot">RG Labs · 2026 · Tarragona</div>
+</div>
+
+<!-- ===================== APP SHELL ===================== -->
+<div id="shell" class="shell hidden">
+
+  <!-- ====== TOP BAR ====== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+          <defs>
+            <linearGradient id="tbAtlas" x1="0" y1="0" x2="0.85" y2="1">
+              <stop offset="0%" stop-color="#ff8060"/><stop offset="100%" stop-color="#c1290e"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="13" fill="url(#tbAtlas)"/>
+          <polygon points="32,22 41,27 41,37 32,42 23,37 23,27" fill="#0b0d10"/>
+          <circle cx="32" cy="14" r="2.6" fill="#0b0d10"/><circle cx="48" cy="22" r="2.6" fill="#0b0d10"/>
+          <circle cx="48" cy="42" r="2.6" fill="#0b0d10"/><circle cx="32" cy="50" r="2.6" fill="#0b0d10"/>
+          <circle cx="16" cy="42" r="2.6" fill="#0b0d10"/><circle cx="16" cy="22" r="2.6" fill="#0b0d10"/>
+          <circle cx="32" cy="32" r="3" fill="#fff"/><circle cx="32" cy="32" r="1.5" fill="#c1290e"/>
+        </svg>
+        <span class="brand-name">ATLAS <em>Operations</em></span>
+        <span class="brand-version" id="brand-version">V—</span>
+      </div>
+      <nav class="breadcrumb" id="breadcrumb">Inicio / Dashboard</nav>
+    </div>
+    <div class="topbar-right">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input id="global-search" type="text" placeholder="Buscar SKU, pedido, operario… (Ctrl+K)" autocomplete="off">
+      </div>
+      <button class="iconbtn" id="theme-toggle" title="Cambiar tema">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <button class="user-pill user-pill-btn" id="btn-account" title="Mi cuenta · cambiar contraseña">
+        <div class="user-avatar" id="user-avatar">··</div>
+        <div class="user-meta">
+          <div class="user-name" id="user-name">—</div>
+          <div class="user-role" id="user-role">—</div>
+        </div>
+      </button>
+      <button class="user-logout" id="btn-logout" title="Cerrar sesión">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- ====== SIDEBAR ====== -->
+    <aside class="sidebar" id="sidebar">
+      <button class="sidebar-toggle" id="sidebar-toggle" title="Contraer / expandir menú">
+        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <nav class="navlist" id="navlist"><!-- se rellena dinámicamente según rol --></nav>
+      <div class="sidebar-foot">
+        <div class="sb-stat"><div class="sb-stat-label">Ubicaciones</div><div class="sb-stat-value" id="sb-locs">—</div></div>
+        <div class="sb-stat"><div class="sb-stat-label">Layout</div><div class="sb-stat-value" id="sb-layout">—</div></div>
+        <div class="license"><span class="dot-ok"></span>Licencia: <b>Demo · 30 días</b></div>
+      </div>
+    </aside>
+
+    <!-- ====== MAIN ====== -->
+    <main class="main">
+
+      <!-- =============== VIEW: DASHBOARD =============== -->
+      <section class="view active" id="view-dashboard">
+        <div class="view-header">
+          <div>
+            <h1>Dashboard</h1>
+            <p class="view-sub">Resumen operativo · últimos 7 días</p>
+          </div>
+          <div class="view-actions">
+            <button class="btn ghost" id="btn-seed-demo">⚡ Cargar datos demo</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-card-label">Pedidos completados hoy</div>
+            <div class="kpi-card-value" id="dash-completed">0</div>
+            <div class="kpi-card-trend" id="dash-completed-trend">— vs ayer</div>
+          </div>
+          <div class="kpi-card accent">
+            <div class="kpi-card-label">Ahorro medio vs ruta naïve</div>
+            <div class="kpi-card-value"><span id="dash-savings">—</span><span class="unit">%</span></div>
+            <div class="kpi-card-trend muted" id="dash-time-saved-sub">— ahorrados</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card-label">Productividad media</div>
+            <div class="kpi-card-value"><span id="dash-prod">—</span><span class="unit">L/h</span></div>
+            <div class="kpi-card-trend muted"><span id="dash-lines">0</span> líneas en 7d</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card-label">Operarios activos</div>
+            <div class="kpi-card-value" id="dash-staff">0</div>
+            <div class="kpi-card-trend muted" id="dash-staff-sub">de 0 totales</div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <div class="panel-title">Throughput · últimos 7 días</div>
+              <div class="panel-meta" id="chart7-meta">—</div>
+            </div>
+            <div class="chart-wrap">
+              <div class="bar-chart" id="chart-7days"></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div class="panel-title">Distribución por estado</div>
+            </div>
+            <div class="donut-row">
+              <div class="donut" id="donut-status">
+                <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.92" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="4"/><g id="donut-segments"></g></svg>
+                <div class="donut-center"><div id="donut-total">0</div><div>pedidos</div></div>
+              </div>
+              <ul class="donut-legend" id="donut-legend"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Pedidos recientes</div>
+            <a href="#queue" class="panel-link" data-go="queue">Ver todos →</a>
+          </div>
+          <div id="dash-recent-table"></div>
+        </div>
+      </section>
+
+      <!-- =============== VIEW: QUEUE (PEDIDOS) =============== -->
+      <section class="view" id="view-queue">
+        <div class="view-header">
+          <div>
+            <h1>Cola de pedidos</h1>
+            <p class="view-sub">Gestiona, asigna y optimiza pedidos</p>
+          </div>
+          <div class="view-actions">
+            <button class="btn" id="btn-import-order">📂 Importar CSV/Excel</button>
+            <button class="btn" id="btn-manual-order">✎ Nuevo manual</button>
+            <button class="btn primary" id="btn-random-bulk">⚡ Generar 5 pedidos demo</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <div class="chip-group" id="filter-status">
+            <button class="chip active" data-status="all">Todos <span id="cnt-all">0</span></button>
+            <button class="chip" data-status="pending">Pendientes <span id="cnt-pending">0</span></button>
+            <button class="chip" data-status="optimized">Optimizados <span id="cnt-optimized">0</span></button>
+            <button class="chip" data-status="completed">Completados <span id="cnt-completed">0</span></button>
+          </div>
+          <input type="text" class="input compact" id="queue-search" placeholder="Buscar por ID, cliente…">
+        </div>
+
+        <div class="panel queue-panel">
+          <div id="queue-list"></div>
+        </div>
+      </section>
+
+      <!-- =============== VIEW: RECEPTION =============== -->
+      <section class="view" id="view-reception">
+        <div class="view-header">
+          <div>
+            <h1>Recepción</h1>
+            <p class="view-sub">Camiones de entrada · planificación y ubicación</p>
+          </div>
+          <div class="view-actions">
+            <button class="btn" id="btn-truck-import">📂 Importar Excel</button>
+            <button class="btn" id="btn-truck-suggest">✨ Sugerir ubicaciones</button>
+            <button class="btn primary" id="btn-truck-new">+ Nuevo camión</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-card-label">Planificados</div>
+            <div class="kpi-card-value" id="rec-stat-scheduled">0</div>
+            <div class="kpi-card-trend muted">esperando llegar</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card-label">Recibidos</div>
+            <div class="kpi-card-value" id="rec-stat-received">0</div>
+            <div class="kpi-card-trend muted">descargados</div>
+          </div>
+          <div class="kpi-card accent">
+            <div class="kpi-card-label">Pendientes ubicar</div>
+            <div class="kpi-card-value" id="rec-stat-pending">0</div>
+            <div class="kpi-card-trend muted">requieren acción</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card-label">Ubicados (histórico)</div>
+            <div class="kpi-card-value" id="rec-stat-placed">0</div>
+            <div class="kpi-card-trend muted">camiones procesados</div>
+          </div>
+        </div>
+
+        <div id="reception-list"></div>
+      </section>
+
+      <!-- =============== VIEW: WAREHOUSE =============== -->
+      <section class="view" id="view-warehouse">
+        <div class="view-header">
+          <div>
+            <h1>Almacén</h1>
+            <p class="view-sub" id="wh-sub">— pasillos · — ubicaciones</p>
+          </div>
+          <div class="view-actions">
+            <button class="btn" id="btn-wh-fit">↔ Ajustar</button>
+            <button class="btn" id="btn-wh-heat">🌡 Heatmap</button>
+          </div>
+        </div>
+
+        <div class="wh-grid">
+          <div class="panel canvas-panel">
+            <div class="canvas-header">
+              <div class="canvas-title"><span class="accent">›</span> <span id="run-mode">En espera</span></div>
+              <div class="canvas-title" id="run-progress">—</div>
+            </div>
+            <div class="canvas-scroll">
+              <canvas id="warehouse" aria-label="Plano del almacén"></canvas>
+            </div>
+            <div class="canvas-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--start);border-color:var(--start);"></span>Inicio / embarque</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--rack);border-color:var(--rack-stroke);"></span>Estantería</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--picked);border-color:var(--picked);"></span>Recogido</span>
+              <span class="legend-item">Cada operario lleva su color</span>
+            </div>
+          </div>
+
+          <aside class="panel">
+            <div class="panel-head"><div class="panel-title">Ejecutar</div></div>
+            <div class="field">
+              <label>Pedido activo</label>
+              <select id="wh-active-order"><option value="">— selecciona uno —</option></select>
+            </div>
+            <div class="field" style="margin-top:.6rem;">
+              <label>Asignar operarios (real)</label>
+              <div id="wh-staff-list" class="staff-pick-list"></div>
+              <small class="muted" style="font-size:.62rem;">Selecciona uno o varios. Si no marcas ninguno, se usará el número manual de abajo.</small>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label># Operarios (manual)</label>
+                <input type="number" id="wh-nops" min="1" max="8" value="1">
+              </div>
+              <div class="field">
+                <label>Reparto</label>
+                <select id="wh-strategy">
+                  <option value="balanced">Balanceado</option>
+                  <option value="zones">Por zonas</option>
+                  <option value="single">Un operario</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label>Velocidad simulación</label>
+              <input type="range" id="wh-speed" min="1" max="20" value="12">
+            </div>
+            <div class="btn-row">
+              <button class="btn primary full" id="btn-wh-run">▶ Optimizar y simular</button>
+            </div>
+            <div class="btn-row" style="margin-top:.5rem;">
+              <button class="btn" id="btn-wh-pause" disabled>⏸ Pausa</button>
+              <button class="btn" id="btn-wh-stop" disabled>⏹ Reset</button>
+            </div>
+            <div id="wh-summary" class="run-summary"></div>
+            <hr>
+            <div class="panel-head"><div class="panel-title">Exportar</div></div>
+            <div class="btn-row">
+              <button class="btn full" id="btn-wh-pdf">📄 PDF picking list</button>
+            </div>
+            <div class="btn-row" style="margin-top:.5rem;">
+              <button class="btn full" id="btn-wh-csv">⬇ CSV plano</button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><div class="panel-title">Lista de paradas (orden óptimo)</div></div>
+          <div id="wh-picking-area"></div>
+        </div>
+      </section>
+
+      <!-- =============== VIEW: STAFF =============== -->
+      <section class="view" id="view-staff">
+        <div class="view-header">
+          <div>
+            <h1>Operarios</h1>
+            <p class="view-sub">Plantilla · velocidad y eficiencia se calculan automáticamente del histórico de picks</p>
+          </div>
+          <div class="view-actions">
+            <select class="input compact" id="staff-window">
+              <option value="7">7 días</option>
+              <option value="30">30 días</option>
+              <option value="90" selected>90 días</option>
+              <option value="180">180 días</option>
+              <option value="365">365 días</option>
+            </select>
+            <button class="btn" id="btn-staff-imp">📂 Importar picks</button>
+            <button class="btn primary" id="btn-add-staff">+ Añadir operario</button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-card-label">Operarios activos</div><div class="kpi-card-value" id="staff-stat-active">0</div></div>
+          <div class="kpi-card"><div class="kpi-card-label">Picks registrados</div><div class="kpi-card-value" id="staff-stat-picks">0</div></div>
+          <div class="kpi-card accent"><div class="kpi-card-label">Eficiencia media</div><div class="kpi-card-value" id="staff-stat-eff">—</div></div>
+          <div class="kpi-card"><div class="kpi-card-label">Ventana</div><div class="kpi-card-value" id="staff-stat-window">90 días</div></div>
+        </div>
+        <div class="panel">
+          <div id="staff-list"></div>
+        </div>
+      </section>
+
+      <!-- =============== VIEW: INVENTORY =============== -->
+      <section class="view" id="view-inventory">
+        <div class="view-header">
+          <div>
+            <h1>Inventario</h1>
+            <p class="view-sub" id="inv-sub">Ubicaciones físicas + stock real</p>
+          </div>
+          <div class="view-actions">
+            <button class="btn" id="btn-inv-csv">⬇ Exportar CSV</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-card-label">Ubicaciones totales</div>
+            <div class="kpi-card-value" id="inv-stat-locs">—</div>
+          </div>
+          <div class="kpi-card accent">
+            <div class="kpi-card-label">Ocupación</div>
+            <div class="kpi-card-value" id="inv-stat-occ">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card-label">Unidades en stock</div>
+            <div class="kpi-card-value" id="inv-stat-units">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card-label">Referencias en maestro</div>
+            <div class="kpi-card-value" id="inv-stat-refs">—</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="filter-row">
+            <input type="text" class="input compact" id="inv-search" placeholder="SKU físico, código de artículo…">
+            <select class="input compact" id="inv-aisle"><option value="">Todos los pasillos</option></select>
+            <select class="input compact" id="inv-block"><option value="">Todos los bloques</option></select>
+            <select class="input compact" id="inv-level">
+              <option value="">Suelo + Altura</option>
+              <option value="floor">Solo suelo (PS)</option>
+              <option value="height">Solo altura (PK)</option>
+            </select>
+            <select class="input compact" id="inv-stock">
+              <option value="">Con y sin stock</option>
+              <option value="occupied">Solo ocupadas</option>
+              <option value="empty">Solo vacías</option>
+            </select>
+            <select class="input compact" id="inv-page-size">
+              <option value="50">50 por página</option>
+              <option value="100" selected>100 por página</option>
+              <option value="250">250 por página</option>
+              <option value="500">500 por página</option>
+            </select>
+          </div>
+          <div id="inv-table"></div>
+          <div class="pager" id="inv-pager"></div>
+        </div>
+      </section>
+
+      <!-- =============== VIEW: ARTICLES =============== -->
+      <section class="view" id="view-articles">
+        <div class="view-header">
+          <div>
+            <h1>Artículos</h1>
+            <p class="view-sub">Maestro de referencias · catálogo de productos del almacén</p>
+          </div>
+          <div class="view-actions">
+            <input type="text" class="input compact" id="art-search" placeholder="Buscar código, descripción, familia, EAN…" style="width:280px;">
+            <button class="btn" id="btn-art-csv">⬇ Exportar CSV</button>
+            <button class="btn" id="btn-art-imp">📂 Importar Excel</button>
+            <button class="btn primary" id="btn-art-new">+ Nuevo artículo</button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-card-label">Total artículos</div><div class="kpi-card-value" id="art-stat-total">0</div></div>
+          <div class="kpi-card"><div class="kpi-card-label">Activos</div><div class="kpi-card-value" id="art-stat-active">0</div></div>
+          <div class="kpi-card"><div class="kpi-card-label">Familias</div><div class="kpi-card-value" id="art-stat-families">0</div></div>
+          <div class="kpi-card accent"><div class="kpi-card-label">Con stock</div><div class="kpi-card-value" id="art-stat-stocked">0</div></div>
+        </div>
+        <div class="filter-row">
+          <select class="input compact" id="art-family"><option value="">Todas las familias</option></select>
+          <select class="input compact" id="art-active">
+            <option value="">Activos + Inactivos</option>
+            <option value="active">Solo activos</option>
+            <option value="inactive">Solo inactivos</option>
+          </select>
+        </div>
+        <div class="panel"><div id="articles-list"></div></div>
+      </section>
+
+      <!-- =============== VIEW: PRODUCTION (Manufacturing Orders) =============== -->
+      <section class="view" id="view-production">
+        <div class="view-header">
+          <div>
+            <h1>Órdenes de fabricación</h1>
+            <p class="view-sub">Crea y sigue órdenes de producción · materiales calculados desde la receta (BOM)</p>
+          </div>
+          <div class="view-actions">
+            <input type="text" class="input compact" id="mo-search" placeholder="Buscar orden, producto…" style="width:240px;">
+            <button class="btn primary" id="btn-mo-new">+ Nueva orden</button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-card-label">Órdenes abiertas</div>
+            <div class="kpi-card-value" id="mo-stat-open">0</div>
+            <div class="kpi-card-trend muted">planificadas + en curso</div>
+          </div>
+          <div class="kpi-card accent">
+            <div class="kpi-card-label">Cantidad a producir</div>
+            <div class="kpi-card-value" id="mo-stat-qty">0</div>
+            <div class="kpi-card-trend muted">unidades pendientes</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card-label">Completadas</div>
+            <div class="kpi-card-value" id="mo-stat-done">0</div>
+            <div class="kpi-card-trend muted">histórico</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card-label">Recetas activas</div>
+            <div class="kpi-card-value" id="mo-stat-recipes">0</div>
+            <div class="kpi-card-trend muted">en BOM</div>
+          </div>
+        </div>
+        <div class="filter-row">
+          <div class="chip-group" id="mo-filter">
+            <button class="chip active" data-status="all">Todas <span id="mo-cnt-all">0</span></button>
+            <button class="chip" data-status="planned">Planificadas <span id="mo-cnt-planned">0</span></button>
+            <button class="chip" data-status="progress">En curso <span id="mo-cnt-progress">0</span></button>
+            <button class="chip" data-status="done">Completadas <span id="mo-cnt-done">0</span></button>
+          </div>
+        </div>
+        <div class="panel"><div id="mo-list"></div></div>
+      </section>
+
+      <!-- =============== VIEW: BOM (Recetas) =============== -->
+      <section class="view" id="view-bom">
+        <div class="view-header">
+          <div>
+            <h1>Recetas (BOM)</h1>
+            <p class="view-sub">Lista de materiales que componen cada artículo · base de las órdenes de fabricación</p>
+          </div>
+          <div class="view-actions">
+            <input type="text" class="input compact" id="bom-search" placeholder="Buscar producto…" style="width:240px;">
+            <button class="btn primary" id="btn-bom-new">+ Nueva receta</button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-card-label">Total recetas</div><div class="kpi-card-value" id="bom-stat-total">0</div></div>
+          <div class="kpi-card accent"><div class="kpi-card-label">Activas</div><div class="kpi-card-value" id="bom-stat-active">0</div></div>
+          <div class="kpi-card"><div class="kpi-card-label">Productos cubiertos</div><div class="kpi-card-value" id="bom-stat-products">0</div></div>
+        </div>
+        <div class="panel"><div id="bom-list"></div></div>
+      </section>
+
+      <!-- =============== VIEW: SLOTTING =============== -->
+      <section class="view" id="view-slotting">
+        <div class="view-header">
+          <div>
+            <h1>Slotting · Optimización del almacén</h1>
+            <p class="view-sub">Análisis ABC y recomendaciones de reubicación</p>
+          </div>
+          <div class="view-actions">
+            <select class="input compact" id="slot-window">
+              <option value="30">30 días</option>
+              <option value="60">60 días</option>
+              <option value="90" selected>90 días</option>
+              <option value="180">180 días</option>
+              <option value="365">365 días</option>
+            </select>
+            <button class="btn" id="btn-slot-recompute">↻ Recalcular</button>
+            <button class="btn" id="btn-slot-export">⬇ Exportar plan</button>
+            <button class="btn primary" id="btn-slot-apply">✓ Aplicar al stock</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-card-label">Refs analizadas</div>
+            <div class="kpi-card-value" id="slot-stat-refs">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card-label">Clase A</div>
+            <div class="kpi-card-value" id="slot-stat-A">0</div>
+            <div class="kpi-card-trend muted">~80% del volumen</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card-label">Clase B</div>
+            <div class="kpi-card-value" id="slot-stat-B">0</div>
+            <div class="kpi-card-trend muted">~15% del volumen</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card-label">Clase C</div>
+            <div class="kpi-card-value" id="slot-stat-C">0</div>
+            <div class="kpi-card-trend muted">~5% del volumen</div>
+          </div>
+          <div class="kpi-card accent">
+            <div class="kpi-card-label">Refs A mal ubicadas</div>
+            <div class="kpi-card-value" id="slot-stat-misplaced">0</div>
+            <div class="kpi-card-trend muted">en altura siendo alta rotación</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card-label">Ahorro estimado/año</div>
+            <div class="kpi-card-value" id="slot-stat-saving">0</div>
+            <div class="kpi-card-trend muted">si se aplican todas</div>
+          </div>
+        </div>
+
+        <div id="slot-tables"></div>
+      </section>
+
+      <!-- =============== VIEW: IMPORTS =============== -->
+      <section class="view" id="view-imports">
+        <div class="view-header">
+          <div>
+            <h1>Importar Excel</h1>
+            <p class="view-sub">Volcar datos masivos desde Spyro, Ulises u otros sistemas</p>
+          </div>
+          <div class="view-actions">
+            <button class="btn" id="imp-tpl">⬇ Descargar plantilla</button>
+            <button class="btn ghost" id="imp-clear">✕ Limpiar</button>
+            <button class="btn primary" id="imp-apply" disabled>✓ Aplicar importación</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-card-label">Referencias</div><div class="kpi-card-value" id="imp-stat-refs">0</div><div class="kpi-card-trend muted">en maestro</div></div>
+          <div class="kpi-card"><div class="kpi-card-label">Stock</div><div class="kpi-card-value" id="imp-stat-stock">0</div><div class="kpi-card-trend muted">ubicaciones con producto</div></div>
+          <div class="kpi-card"><div class="kpi-card-label">Movimientos</div><div class="kpi-card-value" id="imp-stat-movs">0</div><div class="kpi-card-trend muted">en histórico</div></div>
+          <div class="kpi-card"><div class="kpi-card-label">Camiones</div><div class="kpi-card-value" id="imp-stat-trucks">0</div><div class="kpi-card-trend muted">planificados</div></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><div class="panel-title">¿Qué quieres importar?</div></div>
+          <div class="chip-group" id="imp-types">
+            <button class="chip active" data-type="refs">📦 Maestro de referencias</button>
+            <button class="chip" data-type="stock">📍 Stock por ubicación</button>
+            <button class="chip" data-type="movements">🔄 Histórico movimientos</button>
+            <button class="chip" data-type="orders">📋 Pedidos pendientes</button>
+            <button class="chip" data-type="trucks">🚛 Camiones de entrada</button>
+            <button class="chip" data-type="picks">✋ Picks de operarios</button>
+          </div>
+          <div class="imp-info">
+            <span class="imp-info-icon" id="imp-info-icon">📦</span>
+            <div>
+              <div class="panel-title" id="imp-info-title">—</div>
+              <div class="muted" id="imp-info-desc" style="font-size:.78rem;">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Fichero · <span class="muted" id="imp-filename" style="font-family:var(--font-mono);font-size:.7rem;">—</span></div>
+          </div>
+          <label class="file-drop" id="imp-drop">
+            <span class="glyph">📂</span>
+            <span>Arrastra aquí un .xlsx, .xls o .csv (o haz click para seleccionar)</span>
+            <small>Formato auto-detectado · cabeceras Spyro/Ulises reconocidas automáticamente</small>
+            <input type="file" id="imp-file" accept=".csv,.xlsx,.xls,.txt" hidden>
+          </label>
+        </div>
+
+        <div class="panel">
+          <div id="imp-preview">
+            <div class="empty-state"><div class="glyph">📄</div><p>Carga un fichero CSV o Excel para empezar.</p></div>
+          </div>
+          <div id="imp-result"></div>
+        </div>
+      </section>
+
+      <!-- =============== VIEW: REPORTS =============== -->
+      <section class="view" id="view-reports">
+        <div class="view-header">
+          <div>
+            <h1>Reportes</h1>
+            <p class="view-sub">Análisis de productividad y ahorro</p>
+          </div>
+          <div class="view-actions">
+            <select class="input compact" id="rep-range">
+              <option value="7">Últimos 7 días</option>
+              <option value="30" selected>Últimos 30 días</option>
+              <option value="all">Todo</option>
+            </select>
+          </div>
+        </div>
+        <div class="dash-grid">
+          <div class="panel">
+            <div class="panel-head"><div class="panel-title">Distancia naïve vs optimizada</div></div>
+            <div class="chart-wrap"><div class="bar-chart" id="rep-distance"></div></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><div class="panel-title">Líneas por operario</div></div>
+            <div class="chart-wrap"><div class="bar-chart" id="rep-staff"></div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div class="panel-title">Top 20 ubicaciones más solicitadas</div></div>
+          <div id="rep-hotspots"></div>
+        </div>
+      </section>
+
+      <!-- =============== VIEW: SETTINGS =============== -->
+      <section class="view" id="view-settings">
+        <div class="view-header">
+          <div>
+            <h1>Ajustes</h1>
+            <p class="view-sub">Layout del almacén, simulación y datos</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="panel">
+            <div class="panel-head"><div class="panel-title">Configuración del almacén</div></div>
+            <div class="row">
+              <div class="field"><label># Pasillos</label><input type="number" id="cfg-aisles" min="1" max="60" value="15"></div>
+              <div class="field"><label># Bloques</label><input type="number" id="cfg-blocks" min="1" max="20" value="4"></div>
+            </div>
+            <div class="row">
+              <div class="field"><label>Palets/bloque</label><input type="number" id="cfg-wblock" min="1" max="40" value="14"></div>
+              <div class="field"><label>Profundidad</label><input type="number" id="cfg-depth" min="1" max="6" value="3"></div>
+            </div>
+            <div class="row">
+              <div class="field"><label>Alturas</label><input type="number" id="cfg-heights" min="1" max="20" value="7"></div>
+              <div class="field">
+                <label>Embarque</label>
+                <select id="cfg-start">
+                  <option value="bottom-left">Inferior izquierda</option>
+                  <option value="bottom-right">Inferior derecha</option>
+                  <option value="top-left">Superior izquierda</option>
+                  <option value="top-right">Superior derecha</option>
+                </select>
+              </div>
+            </div>
+            <label class="checkbox">
+              <input type="checkbox" id="cfg-solo" checked>
+              <span>Fila norte aislada (pegada a la pared)</span>
+            </label>
+
+            <div class="panel-head" style="margin-top:1.2rem;"><div class="panel-title">Formato SKU · Suelo (PS) vs Altura (PK)</div></div>
+            <div class="row">
+              <div class="field"><label>Prefijo suelo</label><input type="text" id="cfg-prefix-floor" maxlength="6" value="PS"></div>
+              <div class="field"><label>Prefijo altura</label><input type="text" id="cfg-prefix-height" maxlength="6" value="PK"></div>
+              <div class="field"><label>Suelo hasta altura</label><input type="number" id="cfg-floor-max" min="0" max="20" value="2"></div>
+            </div>
+            <div class="row">
+              <div class="field"><label>Pasillo (díg)</label><input type="number" id="cfg-aisle-digits" min="1" max="4" value="2"></div>
+              <div class="field"><label>Ubic (díg)</label><input type="number" id="cfg-ubic-digits" min="1" max="4" value="3"></div>
+              <div class="field"><label>Altura (díg)</label><input type="number" id="cfg-height-digits" min="1" max="4" value="2"></div>
+            </div>
+            <div class="help">
+              Ejemplo suelo: <code id="sku-example-floor">PS-01-005-01</code> ·
+              altura: <code id="sku-example-height">PK-01-005-07</code>
+            </div>
+
+            <div class="btn-row" style="margin-top:1rem;">
+              <button class="btn primary" id="btn-apply-layout">Aplicar layout</button>
+              <button class="btn" id="btn-save-layout">Guardar</button>
+              <button class="btn ghost" id="btn-reset-layout">Reset default</button>
+            </div>
+            <div id="settings-notice"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div class="panel-title">Tiempos del modelo de coste</div>
+              <button class="btn ghost" id="btn-cost-reset" style="height:24px;font-size:.65rem;padding:0 .5rem;">↻ Defaults</button>
+            </div>
+            <div class="help" style="margin-top:0;">Los valores se usan para estimar el tiempo total de cada pedido.
+              Diferenciamos suelo (transpaleta) vs altura (trilateral con guiado por hilo magnético).</div>
+
+            <div class="cost-section">
+              <div class="cost-section-title">⚙️ Suelo (alturas PS)</div>
+              <div class="row">
+                <div class="field"><label>Velocidad m/s</label><input type="number" data-cost="floorSpeed" min="0.3" max="3" step="0.1"></div>
+                <div class="field"><label>Tiempo pick (s)</label><input type="number" data-cost="floorPickTime" min="0" max="60" step="0.5"></div>
+              </div>
+            </div>
+
+            <div class="cost-section">
+              <div class="cost-section-title">🏗 Altura (alturas PK · trilateral)</div>
+              <div class="row">
+                <div class="field"><label>Velocidad pasillo (m/s)</label><input type="number" data-cost="aisleSpeed" min="0.1" max="3" step="0.1"></div>
+                <div class="field"><label>Velocidad cruce (m/s)</label><input type="number" data-cost="crossSpeed" min="0.3" max="3" step="0.1"></div>
+              </div>
+              <div class="row">
+                <div class="field"><label>Entrar pasillo (s)</label><input type="number" data-cost="aisleEntryTime" min="0" max="60" step="0.5"></div>
+                <div class="field"><label>Salir pasillo (s)</label><input type="number" data-cost="aisleExitTime" min="0" max="60" step="0.5"></div>
+              </div>
+              <div class="row">
+                <div class="field"><label>Subir/bajar 1 nivel (s)</label><input type="number" data-cost="levelLiftTime" min="0" max="30" step="0.5"></div>
+                <div class="field"><label>Tiempo pick altura (s)</label><input type="number" data-cost="heightPickTime" min="0" max="60" step="0.5"></div>
+              </div>
+            </div>
+
+            <div class="cost-section">
+              <div class="cost-section-title">📐 General</div>
+              <div class="row">
+                <div class="field"><label>Setup por pedido (s)</label><input type="number" data-cost="setupTimePerOrder" min="0" max="600" step="1"></div>
+                <div class="field"><label>Metros por celda</label><input type="number" data-cost="metersPerCell" min="0.5" max="5" step="0.1"></div>
+              </div>
+            </div>
+
+            <div class="panel-head" style="margin-top:1.2rem;"><div class="panel-title">Slotting · análisis ABC</div></div>
+            <div class="field">
+              <label>Ventana de cálculo de rotación (días)</label>
+              <input type="number" id="cfg-slot-window" min="7" max="730" value="90">
+            </div>
+            <div class="help">Default 90 días para captar bien las temporadas/estaciones.</div>
+
+            <div class="panel-head" style="margin-top:1.2rem;"><div class="panel-title">Base de datos</div></div>
+            <div id="db-info-box" class="db-info-box">
+              <div class="db-info-row"><span>Modo</span><b id="db-info-mode">—</b></div>
+              <div class="db-info-row"><span>Ruta del fichero</span><b id="db-info-path" class="mono ellipsis" title="">—</b></div>
+              <div class="db-info-row"><span>Claves almacenadas</span><b id="db-info-keys">—</b></div>
+              <div class="db-info-row"><span>Tamaño</span><b id="db-info-size">—</b></div>
+            </div>
+            <div class="btn-row" style="margin-top:.7rem;">
+              <button class="btn" id="btn-db-backup">💾 Copia de seguridad</button>
+              <button class="btn" id="btn-db-change">📂 Cambiar ubicación…</button>
+              <button class="btn ghost" id="btn-db-refresh">↻</button>
+            </div>
+            <div class="help">La base de datos vive en <code>data/atlas.db</code> junto al .exe.
+              Puedes mover toda la carpeta <code>data/</code> a un servidor o ruta de red y
+              apuntar la app al nuevo fichero con "Cambiar ubicación".</div>
+
+            <div class="panel-head" style="margin-top:1.2rem;"><div class="panel-title">Datos · Export &amp; Import</div></div>
+            <div class="btn-row">
+              <button class="btn" id="btn-export-all">⬇ Exportar todo (JSON)</button>
+              <button class="btn" id="btn-import-all">📂 Importar (JSON)</button>
+            </div>
+            <div class="btn-row" style="margin-top:.6rem;">
+              <button class="btn ghost" id="btn-wipe">🗑 Borrar pedidos+histórico</button>
+              <button class="btn danger" id="btn-wipe-stock">🗑 Borrar stock+refs</button>
+            </div>
+            <div class="help warn">El primer botón vacía pedidos, histórico, operarios y movimientos. El segundo borra el inventario.</div>
+
+            <div class="panel-head" style="margin-top:1.2rem;"><div class="panel-title">Acerca de</div></div>
+            <div class="about">
+              <div><b>ATLAS Operations</b></div>
+              <div class="muted">v<span id="about-version">1.0.0</span> · Build local</div>
+              <div class="muted">© 2026 RG Labs · Tarragona</div>
+              <div class="muted">Plataforma integrada: ERP · WMS · BI · Analytics</div>
+              <div class="muted">Algoritmos de ruta: A* + Nearest Neighbor + 2-opt · Slotting ABC</div>
+              <div class="muted" style="margin-top:.4rem;">Compatible con exports de Spyro (ERP) y Ulises by Seidor (SGA).</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============== VIEW: DASH RECEPTION =============== -->
+      <section class="view" id="view-dash-reception">
+        <div class="view-header">
+          <div><h1>Dashboard · Entradas</h1><p class="view-sub">Visión del módulo de Recepción</p></div>
+          <div class="view-actions">
+            <button class="btn" data-go="reception">📋 Ver camiones</button>
+            <button class="btn" data-go="purchases">🛒 Pedidos de compra</button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-card-label">Pendientes llegada</div><div class="kpi-card-value" id="dr-stat-pending">0</div></div>
+          <div class="kpi-card accent"><div class="kpi-card-label">Por ubicar</div><div class="kpi-card-value" id="dr-stat-received">0</div></div>
+          <div class="kpi-card"><div class="kpi-card-label">Ubicados (histórico)</div><div class="kpi-card-value" id="dr-stat-placed">0</div></div>
+          <div class="kpi-card"><div class="kpi-card-label">Refs en stock</div><div class="kpi-card-value" id="dr-stat-refs">—</div></div>
+        </div>
+        <div class="dash-grid">
+          <div class="panel"><div class="panel-head"><div class="panel-title">Entradas (uds) · 30 días</div></div><div class="chart-wrap"><div class="bar-chart" id="dr-chart"></div></div></div>
+          <div class="panel"><div class="panel-head"><div class="panel-title">Top proveedores · uds recibidas</div></div><div class="chart-wrap"><div class="bar-chart" id="dr-suppliers"></div></div></div>
+        </div>
+        <div class="panel"><div class="panel-head"><div class="panel-title">Próximas llegadas</div><a class="panel-link" data-go="reception">Ver todos →</a></div><div id="dr-upcoming"></div></div>
+      </section>
+
+      <!-- =============== VIEW: DASH EXPEDITIONS =============== -->
+      <section class="view" id="view-dash-expeditions">
+        <div class="view-header">
+          <div><h1>Dashboard · Expediciones</h1><p class="view-sub">Picking, productividad y throughput</p></div>
+          <div class="view-actions">
+            <button class="btn" data-go="queue">📋 Cola pedidos</button>
+            <button class="btn" data-go="warehouse">🏗 Almacén</button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-card-label">Pendientes</div><div class="kpi-card-value" id="de-stat-pending">0</div></div>
+          <div class="kpi-card accent"><div class="kpi-card-label">En curso</div><div class="kpi-card-value" id="de-stat-running">0</div></div>
+          <div class="kpi-card"><div class="kpi-card-label">Completados hoy</div><div class="kpi-card-value" id="de-stat-completed-today">0</div></div>
+          <div class="kpi-card"><div class="kpi-card-label">Productividad</div><div class="kpi-card-value"><span id="de-stat-prod">—</span><span class="unit">L/h</span></div></div>
+        </div>
+        <div class="dash-grid">
+          <div class="panel"><div class="panel-head"><div class="panel-title">Pedidos completados · 7 días</div></div><div class="chart-wrap"><div class="bar-chart" id="de-chart"></div></div></div>
+          <div class="panel"><div class="panel-head"><div class="panel-title">Líneas por operario</div></div><div class="chart-wrap"><div class="bar-chart" id="de-operators"></div></div></div>
+        </div>
+        <div class="panel"><div class="panel-head"><div class="panel-title">Próximos pedidos</div><a class="panel-link" data-go="queue">Ver todos →</a></div><div id="de-upcoming"></div></div>
+      </section>
+
+      <!-- =============== VIEW: DASH PURCHASES =============== -->
+      <section class="view" id="view-dash-purchases">
+        <div class="view-header">
+          <div><h1>Dashboard · Compras</h1><p class="view-sub">Pedidos de compra y proveedores</p></div>
+          <div class="view-actions">
+            <button class="btn" data-go="purchases">🛒 Pedidos compra</button>
+            <button class="btn" data-go="suppliers">🏭 Proveedores</button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-card-label">PO abiertas</div><div class="kpi-card-value" id="dp-stat-open">0</div></div>
+          <div class="kpi-card accent"><div class="kpi-card-label">Importe pendiente</div><div class="kpi-card-value"><span id="dp-stat-amount">0</span><span class="unit">€</span></div></div>
+          <div class="kpi-card"><div class="kpi-card-label">Proveedores activos</div><div class="kpi-card-value" id="dp-stat-suppliers">0</div></div>
+          <div class="kpi-card"><div class="kpi-card-label">PO completadas</div><div class="kpi-card-value" id="dp-stat-completed">0</div></div>
+        </div>
+        <div class="dash-grid">
+          <div class="panel"><div class="panel-head"><div class="panel-title">Compras · 6 meses</div></div><div class="chart-wrap"><div class="bar-chart" id="dp-chart"></div></div></div>
+          <div class="panel"><div class="panel-head"><div class="panel-title">Top proveedores · gasto</div></div><div class="chart-wrap"><div class="bar-chart" id="dp-suppliers"></div></div></div>
+        </div>
+        <div class="panel"><div class="panel-head"><div class="panel-title">Pedidos de compra abiertos</div><a class="panel-link" data-go="purchases">Ver todos →</a></div><div id="dp-pending"></div></div>
+      </section>
+
+      <!-- =============== VIEW: DASH SALES =============== -->
+      <section class="view" id="view-dash-sales">
+        <div class="view-header">
+          <div><h1>Dashboard · Ventas</h1><p class="view-sub">Pedidos de venta y clientes</p></div>
+          <div class="view-actions">
+            <button class="btn" data-go="sales">📋 Pedidos venta</button>
+            <button class="btn" data-go="customers">🧑‍💼 Clientes</button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-card-label">SO abiertas</div><div class="kpi-card-value" id="ds-stat-open">0</div></div>
+          <div class="kpi-card accent"><div class="kpi-card-label">Importe pendiente</div><div class="kpi-card-value"><span id="ds-stat-amount">0</span><span class="unit">€</span></div></div>
+          <div class="kpi-card"><div class="kpi-card-label">Clientes activos</div><div class="kpi-card-value" id="ds-stat-customers">0</div></div>
+          <div class="kpi-card"><div class="kpi-card-label">SO completadas</div><div class="kpi-card-value" id="ds-stat-completed">0</div></div>
+        </div>
+        <div class="dash-grid">
+          <div class="panel"><div class="panel-head"><div class="panel-title">Ventas · 6 meses</div></div><div class="chart-wrap"><div class="bar-chart" id="ds-chart"></div></div></div>
+          <div class="panel"><div class="panel-head"><div class="panel-title">Top clientes · facturación</div></div><div class="chart-wrap"><div class="bar-chart" id="ds-customers"></div></div></div>
+        </div>
+        <div class="panel"><div class="panel-head"><div class="panel-title">Pedidos de venta abiertos</div><a class="panel-link" data-go="sales">Ver todos →</a></div><div id="ds-pending"></div></div>
+      </section>
+
+      <!-- =============== VIEW: USERS =============== -->
+      <section class="view" id="view-users">
+        <div class="view-header">
+          <div>
+            <h1>Usuarios</h1>
+            <p class="view-sub">Cuentas con acceso al sistema · solo Programador y Administrador pueden crear usuarios</p>
+          </div>
+          <div class="view-actions">
+            <button class="btn primary" id="btn-user-new">+ Nuevo usuario</button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-card-label">Total usuarios</div><div class="kpi-card-value" id="users-stat-total">0</div></div>
+          <div class="kpi-card"><div class="kpi-card-label">Activos</div><div class="kpi-card-value" id="users-stat-active">0</div></div>
+          <div class="kpi-card"><div class="kpi-card-label">Roles distintos</div><div class="kpi-card-value" id="users-stat-roles">0</div></div>
+        </div>
+        <div class="panel"><div id="users-list"></div></div>
+      </section>
+
+      <!-- =============== VIEW: CUSTOMERS =============== -->
+      <section class="view" id="view-customers">
+        <div class="view-header">
+          <div><h1>Clientes</h1><p class="view-sub">Maestro de clientes</p></div>
+          <div class="view-actions">
+            <input type="text" class="input compact" id="cust-search" placeholder="Buscar cliente…" style="width:240px;">
+            <button class="btn primary" id="btn-cust-new">+ Nuevo cliente</button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-card-label">Total clientes</div><div class="kpi-card-value" id="cust-stat-total">0</div></div>
+          <div class="kpi-card"><div class="kpi-card-label">Activos</div><div class="kpi-card-value" id="cust-stat-active">0</div></div>
+        </div>
+        <div class="panel"><div id="customers-list"></div></div>
+      </section>
+
+      <!-- =============== VIEW: SUPPLIERS =============== -->
+      <section class="view" id="view-suppliers">
+        <div class="view-header">
+          <div><h1>Proveedores</h1><p class="view-sub">Maestro de proveedores</p></div>
+          <div class="view-actions">
+            <input type="text" class="input compact" id="supp-search" placeholder="Buscar proveedor…" style="width:240px;">
+            <button class="btn primary" id="btn-supp-new">+ Nuevo proveedor</button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-card-label">Total proveedores</div><div class="kpi-card-value" id="supp-stat-total">0</div></div>
+          <div class="kpi-card"><div class="kpi-card-label">Activos</div><div class="kpi-card-value" id="supp-stat-active">0</div></div>
+        </div>
+        <div class="panel"><div id="suppliers-list"></div></div>
+      </section>
+
+      <!-- =============== VIEW: PURCHASES =============== -->
+      <section class="view" id="view-purchases">
+        <div class="view-header">
+          <div><h1>Compras</h1><p class="view-sub">Pedidos de compra · generan camiones de entrada al confirmarse</p></div>
+          <div class="view-actions">
+            <input type="text" class="input compact" id="po-search" placeholder="Buscar PO o proveedor…" style="width:240px;">
+            <button class="btn primary" id="btn-po-new">+ Nueva compra</button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-card-label">Total PO</div><div class="kpi-card-value" id="po-stat-total">0</div></div>
+          <div class="kpi-card accent"><div class="kpi-card-label">Importe abierto</div><div class="kpi-card-value"><span id="po-stat-open">0</span><span class="unit">€</span></div></div>
+          <div class="kpi-card"><div class="kpi-card-label">Pendientes</div><div class="kpi-card-value" id="po-stat-pending">0</div></div>
+          <div class="kpi-card"><div class="kpi-card-label">Proveedores</div><div class="kpi-card-value" id="po-stat-suppliers">0</div></div>
+        </div>
+        <div class="filter-row">
+          <div class="chip-group" id="po-filter">
+            <button class="chip active" data-status="all">Todas <span id="po-cnt-all">0</span></button>
+            <button class="chip" data-status="draft">Borradores <span id="po-cnt-draft">0</span></button>
+            <button class="chip" data-status="confirmed">Confirmadas <span id="po-cnt-confirmed">0</span></button>
+            <button class="chip" data-status="completed">Completadas <span id="po-cnt-completed">0</span></button>
+          </div>
+        </div>
+        <div class="panel"><div id="po-list"></div></div>
+      </section>
+
+      <!-- =============== VIEW: SALES =============== -->
+      <section class="view" id="view-sales">
+        <div class="view-header">
+          <div><h1>Ventas</h1><p class="view-sub">Pedidos de venta · generan pedidos de picking al confirmarse</p></div>
+          <div class="view-actions">
+            <input type="text" class="input compact" id="so-search" placeholder="Buscar SO o cliente…" style="width:240px;">
+            <button class="btn primary" id="btn-so-new">+ Nueva venta</button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-card-label">Total SO</div><div class="kpi-card-value" id="so-stat-total">0</div></div>
+          <div class="kpi-card accent"><div class="kpi-card-label">Importe abierto</div><div class="kpi-card-value"><span id="so-stat-open">0</span><span class="unit">€</span></div></div>
+          <div class="kpi-card"><div class="kpi-card-label">Pendientes</div><div class="kpi-card-value" id="so-stat-pending">0</div></div>
+          <div class="kpi-card"><div class="kpi-card-label">Clientes</div><div class="kpi-card-value" id="so-stat-customers">0</div></div>
+        </div>
+        <div class="filter-row">
+          <div class="chip-group" id="so-filter">
+            <button class="chip active" data-status="all">Todos <span id="so-cnt-all">0</span></button>
+            <button class="chip" data-status="draft">Borradores <span id="so-cnt-draft">0</span></button>
+            <button class="chip" data-status="confirmed">Confirmados <span id="so-cnt-confirmed">0</span></button>
+            <button class="chip" data-status="completed">Completados <span id="so-cnt-completed">0</span></button>
+          </div>
+        </div>
+        <div class="panel"><div id="so-list"></div></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===================== TOAST ===================== -->
+  <div id="toast-host" class="toast-host"></div>
+
+  <!-- ===================== MODAL ===================== -->
+  <div id="modal-host" class="modal-host hidden">
+    <div class="modal-back"></div>
+    <div class="modal" id="modal"></div>
+  </div>
+</div>
+
+<!-- Vendor offline -->
+<script src="vendor/papaparse.min.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+
+<!-- Core PickingPro modules -->
+<script src="js/engine.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/orders.js"></script>
+<script src="js/operators.js"></script>
+<script src="js/render.js"></script>
+<script src="js/export.js"></script>
+<script src="js/costModel.js"></script>
+
+<!-- Enterprise modules -->
+<script src="js/persistence.js"></script>
+<script src="js/permissions.js"></script>
+<script src="js/staff.js"></script>
+<script src="js/queue.js"></script>
+<script src="js/charts.js"></script>
+
+<!-- Data stores -->
+<script src="js/data/users.js"></script>
+<script src="js/data/refs.js"></script>
+<script src="js/data/stock.js"></script>
+<script src="js/data/movements.js"></script>
+<script src="js/data/trucks.js"></script>
+<script src="js/data/customers.js"></script>
+<script src="js/data/suppliers.js"></script>
+<script src="js/data/purchaseOrders.js"></script>
+<script src="js/data/salesOrders.js"></script>
+<script src="js/data/operatorPicks.js"></script>
+<script src="js/data/bom.js"></script>
+<script src="js/data/manufacturingOrders.js"></script>
+
+<!-- Auth (debe ir después de data/users.js) -->
+<script src="js/auth.js"></script>
+<!-- DEMO SEED · solo en navegador, auto-rellena datos demo si la app está vacía -->
+<script src="js/demo-seed.js"></script>
+
+<!-- Views -->
+<script src="js/views/login.js"></script>
+<script src="js/views/dashboard.js"></script>
+<script src="js/views/dashReception.js"></script>
+<script src="js/views/dashExpeditions.js"></script>
+<script src="js/views/dashPurchases.js"></script>
+<script src="js/views/dashSales.js"></script>
+<script src="js/views/queue.js"></script>
+<script src="js/views/reception.js"></script>
+<script src="js/views/warehouse.js"></script>
+<script src="js/views/inventory.js"></script>
+<script src="js/views/articles.js"></script>
+<script src="js/views/bom.js"></script>
+<script src="js/views/production.js"></script>
+<script src="js/views/staff.js"></script>
+<script src="js/views/slotting.js"></script>
+<script src="js/views/imports.js"></script>
+<script src="js/views/customers.js"></script>
+<script src="js/views/suppliers.js"></script>
+<script src="js/views/purchases.js"></script>
+<script src="js/views/sales.js"></script>
+<script src="js/views/users.js"></script>
+<script src="js/views/reports.js"></script>
+<script src="js/views/settings.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

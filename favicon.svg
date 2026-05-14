@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="atBg" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0%"  stop-color="#ff8060"/>
+      <stop offset="55%" stop-color="#ff5a30"/>
+      <stop offset="100%" stop-color="#c1290e"/>
+    </linearGradient>
+    <linearGradient id="atShine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Cuerpo redondeado -->
+  <rect x="2" y="2" width="60" height="60" rx="13" fill="url(#atBg)"/>
+  <!-- Brillo superior -->
+  <path d="M2 14 a13 13 0 0 1 13 -12 h34 a13 13 0 0 1 13 12 v6 H2 z" fill="url(#atShine)"/>
+
+  <!-- Líneas conectoras desde el núcleo a cada nodo -->
+  <g stroke="#0b0d10" stroke-width="1.2" opacity="0.45">
+    <line x1="32" y1="32" x2="32" y2="14"/>
+    <line x1="32" y1="32" x2="48" y2="22"/>
+    <line x1="32" y1="32" x2="48" y2="42"/>
+    <line x1="32" y1="32" x2="32" y2="50"/>
+    <line x1="32" y1="32" x2="16" y2="42"/>
+    <line x1="32" y1="32" x2="16" y2="22"/>
+  </g>
+
+  <!-- Hexágono central -->
+  <polygon points="32,22 41,27 41,37 32,42 23,37 23,27" fill="#0b0d10"/>
+
+  <!-- 6 nodos exteriores (módulos) -->
+  <circle cx="32" cy="14" r="2.6" fill="#0b0d10"/>
+  <circle cx="48" cy="22" r="2.6" fill="#0b0d10"/>
+  <circle cx="48" cy="42" r="2.6" fill="#0b0d10"/>
+  <circle cx="32" cy="50" r="2.6" fill="#0b0d10"/>
+  <circle cx="16" cy="42" r="2.6" fill="#0b0d10"/>
+  <circle cx="16" cy="22" r="2.6" fill="#0b0d10"/>
+
+  <!-- Núcleo destacado -->
+  <circle cx="32" cy="32" r="3" fill="#ffffff"/>
+  <circle cx="32" cy="32" r="1.5" fill="#c1290e"/>
+
+  <!-- Borde sutil -->
+  <rect x="2.5" y="2.5" width="59" height="59" rx="12.5" fill="none" stroke="#ffffff" stroke-opacity="0.10"/>
+</svg>

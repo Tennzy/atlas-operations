@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Rebrand · 5 propuestas (nombre + logo + paleta)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter','Segoe UI',-apple-system,sans-serif;
+    background: radial-gradient(circle at 30% 20%, #1a1f28 0%, #0b0d10 70%);
+    color: #e8e6e1; min-height: 100vh; padding: 2rem;
+  }
+  h1 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: .3rem; }
+  .sub {
+    font-family: 'JetBrains Mono','Consolas',monospace;
+    font-size: .7rem; letter-spacing: .14em; text-transform: uppercase;
+    color: #7a7570; margin-bottom: 2rem;
+  }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+    gap: 1.4rem; max-width: 1700px; margin: 0 auto;
+  }
+  .card {
+    background: #11141a;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 1.6rem;
+    position: relative; overflow: hidden;
+  }
+  .card-num {
+    position: absolute; top: 1.2rem; right: 1.2rem;
+    width: 30px; height: 30px; line-height: 28px; text-align: center;
+    border-radius: 50%; font-family: 'JetBrains Mono',monospace;
+    font-size: .85rem; font-weight: 700;
+    background: rgba(255,255,255,0.08); color: #b8b4ad;
+    border: 1px solid rgba(255,255,255,0.14);
+  }
+  .name-row {
+    display: flex; align-items: center; gap: 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .brand-name {
+    font-size: 2.4rem; font-weight: 800;
+    letter-spacing: -0.03em; line-height: 1;
+  }
+  .brand-name em { font-style: normal; font-weight: 400; opacity: 0.7; }
+  .tagline {
+    font-family: 'JetBrains Mono',monospace;
+    font-size: .68rem; letter-spacing: .14em; text-transform: uppercase;
+    color: #7a7570; margin-top: .3rem;
+  }
+  .logo-row {
+    display: flex; align-items: center; gap: 1.2rem;
+    background: #0b0d10;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 1.1rem;
+    margin-bottom: 1rem;
+  }
+  .logo-big svg {
+    width: 96px; height: 96px;
+    filter: drop-shadow(0 8px 20px rgba(0,0,0,0.6));
+  }
+  .logo-icons { display: flex; flex-direction: column; gap: .45rem; flex: 1; }
+  .logo-mini {
+    display: flex; align-items: center; gap: .55rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 6px; padding: .35rem .55rem;
+  }
+  .logo-mini span {
+    font-family: 'JetBrains Mono',monospace;
+    font-size: .62rem; color: #7a7570; letter-spacing: .08em;
+  }
+  .desc {
+    font-size: .82rem; color: #b8b4ad; line-height: 1.6;
+    padding: .8rem; background: rgba(255,255,255,0.025);
+    border-radius: 6px;
+    margin-bottom: .8rem;
+  }
+  .desc b { color: #e8e6e1; }
+  .palette { display: flex; gap: .35rem; align-items: center; }
+  .palette-label {
+    font-family: 'JetBrains Mono',monospace; font-size: .55rem;
+    letter-spacing: .14em; text-transform: uppercase;
+    color: #7a7570; margin-right: .5rem;
+  }
+  .swatch {
+    width: 22px; height: 22px; border-radius: 5px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .vote {
+    font-family: 'JetBrains Mono',monospace; font-size: .6rem;
+    color: #4f4b46; letter-spacing: .12em; text-transform: uppercase;
+    margin-top: .8rem;
+  }
+  .footer {
+    margin-top: 2.5rem; text-align: center;
+    font-family: 'JetBrains Mono',monospace; font-size: .72rem;
+    color: #7a7570; letter-spacing: .14em; text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<h1>Rebrand de la suite · 5 propuestas</h1>
+<div class="sub">Nombre + logo + tagline + paleta · elige la combinación que más te guste</div>
+
+<div class="grid">
+
+  <!-- ============== 1 · ATLAS ============== -->
+  <div class="card">
+    <div class="card-num">1</div>
+    <div class="name-row">
+      <div>
+        <div class="brand-name" style="color:#ff6b47;">ATLAS<em> Operations</em></div>
+        <div class="tagline">Plataforma integrada · ERP · WMS · BI</div>
+      </div>
+    </div>
+    <div class="logo-row">
+      <div class="logo-big">
+        <svg viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="atBg" x1="0" y1="0" x2="0.85" y2="1">
+              <stop offset="0%" stop-color="#ff8060"/><stop offset="100%" stop-color="#c1290e"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="13" fill="url(#atBg)"/>
+          <path d="M2 14 a13 13 0 0 1 13 -12 h34 a13 13 0 0 1 13 12 v6 H2 z" fill="#fff" opacity="0.10"/>
+          <!-- Líneas del hexágono al exterior -->
+          <line x1="32" y1="32" x2="32" y2="14" stroke="#0b0d10" stroke-width="1.2" opacity="0.45"/>
+          <line x1="32" y1="32" x2="48" y2="22" stroke="#0b0d10" stroke-width="1.2" opacity="0.45"/>
+          <line x1="32" y1="32" x2="48" y2="42" stroke="#0b0d10" stroke-width="1.2" opacity="0.45"/>
+          <line x1="32" y1="32" x2="32" y2="50" stroke="#0b0d10" stroke-width="1.2" opacity="0.45"/>
+          <line x1="32" y1="32" x2="16" y2="42" stroke="#0b0d10" stroke-width="1.2" opacity="0.45"/>
+          <line x1="32" y1="32" x2="16" y2="22" stroke="#0b0d10" stroke-width="1.2" opacity="0.45"/>
+          <!-- Hexágono central -->
+          <polygon points="32,22 41,27 41,37 32,42 23,37 23,27" fill="#0b0d10"/>
+          <!-- Nodos exteriores -->
+          <circle cx="32" cy="14" r="2.5" fill="#0b0d10"/>
+          <circle cx="48" cy="22" r="2.5" fill="#0b0d10"/>
+          <circle cx="48" cy="42" r="2.5" fill="#0b0d10"/>
+          <circle cx="32" cy="50" r="2.5" fill="#0b0d10"/>
+          <circle cx="16" cy="42" r="2.5" fill="#0b0d10"/>
+          <circle cx="16" cy="22" r="2.5" fill="#0b0d10"/>
+          <!-- Núcleo destacado -->
+          <circle cx="32" cy="32" r="3" fill="#fff"/>
+          <circle cx="32" cy="32" r="1.5" fill="#c1290e"/>
+        </svg>
+      </div>
+      <div class="logo-icons">
+        <div class="logo-mini">
+          <svg viewBox="0 0 64 64" width="48" height="48">
+            <defs><linearGradient id="atBgB" x1="0" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#ff8060"/><stop offset="100%" stop-color="#c1290e"/></linearGradient></defs>
+            <rect x="2" y="2" width="60" height="60" rx="13" fill="url(#atBgB)"/>
+            <polygon points="32,22 41,27 41,37 32,42 23,37 23,27" fill="#0b0d10"/>
+            <circle cx="32" cy="14" r="2.5" fill="#0b0d10"/>
+            <circle cx="48" cy="22" r="2.5" fill="#0b0d10"/>
+            <circle cx="48" cy="42" r="2.5" fill="#0b0d10"/>
+            <circle cx="32" cy="50" r="2.5" fill="#0b0d10"/>
+            <circle cx="16" cy="42" r="2.5" fill="#0b0d10"/>
+            <circle cx="16" cy="22" r="2.5" fill="#0b0d10"/>
+            <circle cx="32" cy="32" r="3" fill="#fff"/>
+            <circle cx="32" cy="32" r="1.5" fill="#c1290e"/>
+          </svg>
+          <span>48 px</span>
+        </div>
+        <div class="logo-mini">
+          <svg viewBox="0 0 64 64" width="32" height="32">
+            <rect x="2" y="2" width="60" height="60" rx="13" fill="#ff5a30"/>
+            <polygon points="32,22 41,27 41,37 32,42 23,37 23,27" fill="#0b0d10"/>
+            <circle cx="32" cy="14" r="2.5" fill="#0b0d10"/><circle cx="48" cy="22" r="2.5" fill="#0b0d10"/>
+            <circle cx="48" cy="42" r="2.5" fill="#0b0d10"/><circle cx="32" cy="50" r="2.5" fill="#0b0d10"/>
+            <circle cx="16" cy="42" r="2.5" fill="#0b0d10"/><circle cx="16" cy="22" r="2.5" fill="#0b0d10"/>
+            <circle cx="32" cy="32" r="2.5" fill="#fff"/>
+          </svg>
+          <span>32 px</span>
+        </div>
+        <div class="logo-mini">
+          <svg viewBox="0 0 64 64" width="16" height="16">
+            <rect x="2" y="2" width="60" height="60" rx="13" fill="#ff5a30"/>
+            <polygon points="32,22 41,27 41,37 32,42 23,37 23,27" fill="#0b0d10"/>
+            <circle cx="32" cy="32" r="3" fill="#fff"/>
+          </svg>
+          <span>16 px</span>
+        </div>
+      </div>
+    </div>
+    <div class="desc"><b>Significado:</b> Atlas, el titán que sostiene el mundo. Evoca <b>control total</b> sobre todas las áreas de operación. El logo es un hexágono central con 6 nodos = los módulos (compras, ventas, almacén, expedición, recepción, finanzas).</div>
+    <div class="palette">
+      <span class="palette-label">Paleta</span>
+      <div class="swatch" style="background:#ff8060;"></div>
+      <div class="swatch" style="background:#ff5a30;"></div>
+      <div class="swatch" style="background:#c1290e;"></div>
+      <div class="swatch" style="background:#0b0d10;"></div>
+      <div class="swatch" style="background:#e8e6e1;"></div>
+    </div>
+    <div class="vote">↳ Mantiene la identidad naranja actual</div>
+  </div>
+
+  <!-- ============== 2 · VIGÍA ============== -->
+  <div class="card">
+    <div class="card-num">2</div>
+    <div class="name-row">
+      <div>
+        <div class="brand-name" style="color:#fbbf24;">VIGÍA<em> Suite</em></div>
+        <div class="tagline">Toda tu empresa bajo un solo ojo</div>
+      </div>
+    </div>
+    <div class="logo-row">
+      <div class="logo-big">
+        <svg viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="viBg" x1="0" y1="0" x2="0.7" y2="1">
+              <stop offset="0%" stop-color="#1e3a5f"/><stop offset="100%" stop-color="#0c1c33"/>
+            </linearGradient>
+            <radialGradient id="viLight" cx="0.5" cy="0.5">
+              <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="13" fill="url(#viBg)"/>
+          <path d="M2 14 a13 13 0 0 1 13 -12 h34 a13 13 0 0 1 13 12 v6 H2 z" fill="#fff" opacity="0.06"/>
+          <!-- Halo de luz -->
+          <circle cx="32" cy="22" r="14" fill="url(#viLight)" opacity="0.5"/>
+          <!-- Haz cónico saliendo arriba -->
+          <polygon points="28,22 36,22 50,4 14,4" fill="#fbbf24" opacity="0.18"/>
+          <!-- Torre/faro: base -->
+          <polygon points="22,52 42,52 38,40 26,40" fill="#0a121f"/>
+          <!-- Cuerpo torre -->
+          <rect x="27" y="22" width="10" height="20" fill="#0a121f"/>
+          <!-- Líneas decorativas verticales -->
+          <line x1="29" y1="26" x2="29" y2="40" stroke="#1e3a5f" stroke-width="0.7"/>
+          <line x1="35" y1="26" x2="35" y2="40" stroke="#1e3a5f" stroke-width="0.7"/>
+          <!-- Cúpula -->
+          <ellipse cx="32" cy="22" rx="7" ry="3.5" fill="#0a121f"/>
+          <!-- Lámpara central (ojo del faro) -->
+          <circle cx="32" cy="22" r="2.8" fill="#fbbf24"/>
+          <circle cx="32" cy="22" r="1.3" fill="#fff"/>
+        </svg>
+      </div>
+      <div class="logo-icons">
+        <div class="logo-mini">
+          <svg viewBox="0 0 64 64" width="48" height="48">
+            <defs><linearGradient id="viBgB" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0%" stop-color="#1e3a5f"/><stop offset="100%" stop-color="#0c1c33"/></linearGradient></defs>
+            <rect x="2" y="2" width="60" height="60" rx="13" fill="url(#viBgB)"/>
+            <polygon points="22,52 42,52 38,40 26,40" fill="#0a121f"/>
+            <rect x="27" y="22" width="10" height="20" fill="#0a121f"/>
+            <ellipse cx="32" cy="22" rx="7" ry="3.5" fill="#0a121f"/>
+            <circle cx="32" cy="22" r="2.8" fill="#fbbf24"/>
+            <circle cx="32" cy="22" r="1.3" fill="#fff"/>
+          </svg>
+          <span>48 px</span>
+        </div>
+        <div class="logo-mini">
+          <svg viewBox="0 0 64 64" width="32" height="32">
+            <rect x="2" y="2" width="60" height="60" rx="13" fill="#0c1c33"/>
+            <polygon points="22,52 42,52 38,40 26,40" fill="#0a121f"/>
+            <rect x="27" y="22" width="10" height="20" fill="#0a121f"/>
+            <ellipse cx="32" cy="22" rx="7" ry="3.5" fill="#0a121f"/>
+            <circle cx="32" cy="22" r="2.8" fill="#fbbf24"/>
+          </svg>
+          <span>32 px</span>
+        </div>
+        <div class="logo-mini">
+          <svg viewBox="0 0 64 64" width="16" height="16">
+            <rect x="2" y="2" width="60" height="60" rx="13" fill="#0c1c33"/>
+            <rect x="27" y="22" width="10" height="22" fill="#0a121f"/>
+            <ellipse cx="32" cy="22" rx="7" ry="3.5" fill="#0a121f"/>
+            <circle cx="32" cy="22" r="3.5" fill="#fbbf24"/>
+          </svg>
+          <span>16 px</span>
+        </div>
+      </div>
+    </div>
+    <div class="desc"><b>Significado:</b> Vigía = <b>vigilante en una torre</b>. La torre del faro = punto de control desde donde se ve TODO el almacén / la empresa. Imagen muy potente y muy española. Color azul + ámbar = corporativo, fiable, distinto del naranja "saturado" típico.</div>
+    <div class="palette">
+      <span class="palette-label">Paleta</span>
+      <div class="swatch" style="background:#0c1c33;"></div>
+      <div class="swatch" style="background:#1e3a5f;"></div>
+      <div class="swatch" style="background:#fbbf24;"></div>
+      <div class="swatch" style="background:#ffffff;"></div>
+      <div class="swatch" style="background:#94a3b8;"></div>
+    </div>
+    <div class="vote">↳ Pivot a tono "ERP serio" + un nombre marca-españa</div>
+  </div>
+
+  <!-- ============== 3 · POLARIS ============== -->
+  <div class="card">
+    <div class="card-num">3</div>
+    <div class="name-row">
+      <div>
+        <div class="brand-name" style="color:#ff6b47;">POLARIS<em> Hub</em></div>
+        <div class="tagline">Tu norte operativo · ERP & SGA</div>
+      </div>
+    </div>
+    <div class="logo-row">
+      <div class="logo-big">
+        <svg viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="poBg" x1="0" y1="0" x2="0.85" y2="1">
+              <stop offset="0%" stop-color="#ff8060"/><stop offset="100%" stop-color="#c1290e"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="13" fill="url(#poBg)"/>
+          <path d="M2 14 a13 13 0 0 1 13 -12 h34 a13 13 0 0 1 13 12 v6 H2 z" fill="#fff" opacity="0.10"/>
+          <!-- Estrellas decorativas pequeñas -->
+          <circle cx="14" cy="16" r="1" fill="#fff" opacity="0.6"/>
+          <circle cx="50" cy="48" r="1" fill="#fff" opacity="0.6"/>
+          <circle cx="50" cy="14" r="0.7" fill="#fff" opacity="0.5"/>
+          <circle cx="14" cy="48" r="0.7" fill="#fff" opacity="0.5"/>
+          <!-- Estrella de 4 puntas (rombo + diagonales) -->
+          <!-- Punta superior -->
+          <polygon points="32,8 35,30 32,32 29,30" fill="#0b0d10"/>
+          <!-- Punta inferior -->
+          <polygon points="32,56 35,34 32,32 29,34" fill="#0b0d10"/>
+          <!-- Punta derecha -->
+          <polygon points="56,32 34,29 32,32 34,35" fill="#0b0d10"/>
+          <!-- Punta izquierda -->
+          <polygon points="8,32 30,29 32,32 30,35" fill="#0b0d10"/>
+          <!-- Diagonales más finas -->
+          <polygon points="48,16 36,28 32,32 36,28" fill="#0b0d10" opacity="0.5"/>
+          <polygon points="16,48 28,36 32,32 28,36" fill="#0b0d10" opacity="0.5"/>
+          <polygon points="48,48 36,36 32,32 36,36" fill="#0b0d10" opacity="0.5"/>
+          <polygon points="16,16 28,28 32,32 28,28" fill="#0b0d10" opacity="0.5"/>
+          <!-- Núcleo brillante -->
+          <circle cx="32" cy="32" r="4" fill="#fff"/>
+          <circle cx="32" cy="32" r="1.8" fill="#c1290e"/>
+        </svg>
+      </div>
+      <div class="logo-icons">
+        <div class="logo-mini">
+          <svg viewBox="0 0 64 64" width="48" height="48">
+            <defs><linearGradient id="poBgB" x1="0" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#ff8060"/><stop offset="100%" stop-color="#c1290e"/></linearGradient></defs>
+            <rect x="2" y="2" width="60" height="60" rx="13" fill="url(#poBgB)"/>
+            <polygon points="32,8 35,30 32,32 29,30" fill="#0b0d10"/>
+            <polygon points="32,56 35,34 32,32 29,34" fill="#0b0d10"/>
+            <polygon points="56,32 34,29 32,32 34,35" fill="#0b0d10"/>
+            <polygon points="8,32 30,29 32,32 30,35" fill="#0b0d10"/>
+            <circle cx="32" cy="32" r="3.5" fill="#fff"/>
+            <circle cx="32" cy="32" r="1.5" fill="#c1290e"/>
+          </svg>
+          <span>48 px</span>
+        </div>
+        <div class="logo-mini">
+          <svg viewBox="0 0 64 64" width="32" height="32">
+            <rect x="2" y="2" width="60" height="60" rx="13" fill="#ff5a30"/>
+            <polygon points="32,8 35,30 32,32 29,30" fill="#0b0d10"/>
+            <polygon points="32,56 35,34 32,32 29,34" fill="#0b0d10"/>
+            <polygon points="56,32 34,29 32,32 34,35" fill="#0b0d10"/>
+            <polygon points="8,32 30,29 32,32 30,35" fill="#0b0d10"/>
+            <circle cx="32" cy="32" r="3" fill="#fff"/>
+          </svg>
+          <span>32 px</span>
+        </div>
+        <div class="logo-mini">
+          <svg viewBox="0 0 64 64" width="16" height="16">
+            <rect x="2" y="2" width="60" height="60" rx="13" fill="#ff5a30"/>
+            <polygon points="32,4 36,30 32,32 28,30" fill="#0b0d10"/>
+            <polygon points="32,60 36,34 32,32 28,34" fill="#0b0d10"/>
+            <polygon points="60,32 34,28 32,32 34,36" fill="#0b0d10"/>
+            <polygon points="4,32 30,28 32,32 30,36" fill="#0b0d10"/>
+            <circle cx="32" cy="32" r="6" fill="#fff"/>
+          </svg>
+          <span>16 px</span>
+        </div>
+      </div>
+    </div>
+    <div class="desc"><b>Significado:</b> Polaris = la <b>estrella polar</b>, la que siempre marca el norte. Para un dueño/director el software es "el norte" — la única fuente de verdad de toda su operación. La estrella de 4 puntas + núcleo brillante es muy reconocible.</div>
+    <div class="palette">
+      <span class="palette-label">Paleta</span>
+      <div class="swatch" style="background:#ff8060;"></div>
+      <div class="swatch" style="background:#ff5a30;"></div>
+      <div class="swatch" style="background:#c1290e;"></div>
+      <div class="swatch" style="background:#0b0d10;"></div>
+      <div class="swatch" style="background:#ffffff;"></div>
+    </div>
+    <div class="vote">↳ Naranja con detalle blanco · brilla en pantallas oscuras y claras</div>
+  </div>
+
+  <!-- ============== 4 · NEXOS ============== -->
+  <div class="card">
+    <div class="card-num">4</div>
+    <div class="name-row">
+      <div>
+        <div class="brand-name" style="color:#10b981;">NEXOS<em> Suite</em></div>
+        <div class="tagline">Conecta cada nodo de tu negocio</div>
+      </div>
+    </div>
+    <div class="logo-row">
+      <div class="logo-big">
+        <svg viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="neBg" x1="0" y1="0" x2="0.85" y2="1">
+              <stop offset="0%" stop-color="#0d4f3c"/><stop offset="100%" stop-color="#022219"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="13" fill="url(#neBg)"/>
+          <path d="M2 14 a13 13 0 0 1 13 -12 h34 a13 13 0 0 1 13 12 v6 H2 z" fill="#fff" opacity="0.06"/>
+          <!-- Conexiones -->
+          <line x1="20" y1="20" x2="44" y2="20" stroke="#10b981" stroke-width="1.2" opacity="0.5"/>
+          <line x1="20" y1="20" x2="32" y2="32" stroke="#10b981" stroke-width="1.2" opacity="0.5"/>
+          <line x1="44" y1="20" x2="32" y2="32" stroke="#10b981" stroke-width="1.2" opacity="0.5"/>
+          <line x1="20" y1="44" x2="32" y2="32" stroke="#10b981" stroke-width="1.2" opacity="0.5"/>
+          <line x1="44" y1="44" x2="32" y2="32" stroke="#10b981" stroke-width="1.2" opacity="0.5"/>
+          <line x1="20" y1="44" x2="44" y2="44" stroke="#10b981" stroke-width="1.2" opacity="0.5"/>
+          <line x1="20" y1="20" x2="20" y2="44" stroke="#10b981" stroke-width="1.2" opacity="0.5"/>
+          <line x1="44" y1="20" x2="44" y2="44" stroke="#10b981" stroke-width="1.2" opacity="0.5"/>
+          <!-- Nodos exteriores -->
+          <circle cx="20" cy="20" r="3.6" fill="#10b981"/>
+          <circle cx="44" cy="20" r="3.6" fill="#10b981"/>
+          <circle cx="20" cy="44" r="3.6" fill="#10b981"/>
+          <circle cx="44" cy="44" r="3.6" fill="#10b981"/>
+          <!-- Núcleo central -->
+          <circle cx="32" cy="32" r="6" fill="#fff"/>
+          <circle cx="32" cy="32" r="3" fill="#10b981"/>
+        </svg>
+      </div>
+      <div class="logo-icons">
+        <div class="logo-mini">
+          <svg viewBox="0 0 64 64" width="48" height="48">
+            <defs><linearGradient id="neBgB" x1="0" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#0d4f3c"/><stop offset="100%" stop-color="#022219"/></linearGradient></defs>
+            <rect x="2" y="2" width="60" height="60" rx="13" fill="url(#neBgB)"/>
+            <line x1="20" y1="20" x2="44" y2="20" stroke="#10b981" stroke-width="1.5" opacity="0.5"/>
+            <line x1="20" y1="20" x2="32" y2="32" stroke="#10b981" stroke-width="1.5" opacity="0.5"/>
+            <line x1="44" y1="20" x2="32" y2="32" stroke="#10b981" stroke-width="1.5" opacity="0.5"/>
+            <line x1="20" y1="44" x2="32" y2="32" stroke="#10b981" stroke-width="1.5" opacity="0.5"/>
+            <line x1="44" y1="44" x2="32" y2="32" stroke="#10b981" stroke-width="1.5" opacity="0.5"/>
+            <circle cx="20" cy="20" r="3.6" fill="#10b981"/>
+            <circle cx="44" cy="20" r="3.6" fill="#10b981"/>
+            <circle cx="20" cy="44" r="3.6" fill="#10b981"/>
+            <circle cx="44" cy="44" r="3.6" fill="#10b981"/>
+            <circle cx="32" cy="32" r="5.5" fill="#fff"/>
+            <circle cx="32" cy="32" r="2.5" fill="#10b981"/>
+          </svg>
+          <span>48 px</span>
+        </div>
+        <div class="logo-mini">
+          <svg viewBox="0 0 64 64" width="32" height="32">
+            <rect x="2" y="2" width="60" height="60" rx="13" fill="#0d4f3c"/>
+            <circle cx="20" cy="20" r="3" fill="#10b981"/>
+            <circle cx="44" cy="20" r="3" fill="#10b981"/>
+            <circle cx="20" cy="44" r="3" fill="#10b981"/>
+            <circle cx="44" cy="44" r="3" fill="#10b981"/>
+            <circle cx="32" cy="32" r="5" fill="#fff"/>
+          </svg>
+          <span>32 px</span>
+        </div>
+        <div class="logo-mini">
+          <svg viewBox="0 0 64 64" width="16" height="16">
+            <rect x="2" y="2" width="60" height="60" rx="13" fill="#0d4f3c"/>
+            <circle cx="32" cy="32" r="10" fill="#fff"/>
+            <circle cx="32" cy="32" r="5" fill="#10b981"/>
+          </svg>
+          <span>16 px</span>
+        </div>
+      </div>
+    </div>
+    <div class="desc"><b>Significado:</b> "Nexos" = <b>nodos / conexiones</b> en español, plural. Subraya que la app conecta TODO: compras, ventas, almacén, equipo, entradas, expediciones. El logo es una red de 4 nodos + núcleo central. Verde = crecimiento, control financiero, eficiencia.</div>
+    <div class="palette">
+      <span class="palette-label">Paleta</span>
+      <div class="swatch" style="background:#022219;"></div>
+      <div class="swatch" style="background:#0d4f3c;"></div>
+      <div class="swatch" style="background:#10b981;"></div>
+      <div class="swatch" style="background:#ffffff;"></div>
+      <div class="swatch" style="background:#94a3b8;"></div>
+    </div>
+    <div class="vote">↳ Verde forest · diferenciador en mercado de ERPs azules/naranjas</div>
+  </div>
+
+  <!-- ============== 5 · HELIA ============== -->
+  <div class="card">
+    <div class="card-num">5</div>
+    <div class="name-row">
+      <div>
+        <div class="brand-name" style="color:#06b6d4;">HELIA<em> Operations</em></div>
+        <div class="tagline">Plataforma operativa inteligente</div>
+      </div>
+    </div>
+    <div class="logo-row">
+      <div class="logo-big">
+        <svg viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="heBg" x1="0" y1="0" x2="0.85" y2="1">
+              <stop offset="0%" stop-color="#164e63"/><stop offset="100%" stop-color="#0a1f2b"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="13" fill="url(#heBg)"/>
+          <path d="M2 14 a13 13 0 0 1 13 -12 h34 a13 13 0 0 1 13 12 v6 H2 z" fill="#fff" opacity="0.06"/>
+          <!-- Espiral / hélice estilizada -->
+          <path d="M32 12 C 18 18, 18 28, 32 32 C 46 36, 46 46, 32 52"
+                stroke="#06b6d4" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M32 12 C 46 18, 46 28, 32 32 C 18 36, 18 46, 32 52"
+                stroke="#fb923c" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.85"/>
+          <!-- Puntos en cada extremo y centro -->
+          <circle cx="32" cy="12" r="3" fill="#06b6d4"/>
+          <circle cx="32" cy="52" r="3" fill="#fb923c"/>
+          <circle cx="32" cy="32" r="3" fill="#fff"/>
+          <circle cx="32" cy="32" r="1.4" fill="#0a1f2b"/>
+        </svg>
+      </div>
+      <div class="logo-icons">
+        <div class="logo-mini">
+          <svg viewBox="0 0 64 64" width="48" height="48">
+            <defs><linearGradient id="heBgB" x1="0" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#164e63"/><stop offset="100%" stop-color="#0a1f2b"/></linearGradient></defs>
+            <rect x="2" y="2" width="60" height="60" rx="13" fill="url(#heBgB)"/>
+            <path d="M32 12 C 18 18, 18 28, 32 32 C 46 36, 46 46, 32 52" stroke="#06b6d4" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M32 12 C 46 18, 46 28, 32 32 C 18 36, 18 46, 32 52" stroke="#fb923c" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.85"/>
+            <circle cx="32" cy="12" r="3" fill="#06b6d4"/>
+            <circle cx="32" cy="52" r="3" fill="#fb923c"/>
+            <circle cx="32" cy="32" r="3" fill="#fff"/>
+          </svg>
+          <span>48 px</span>
+        </div>
+        <div class="logo-mini">
+          <svg viewBox="0 0 64 64" width="32" height="32">
+            <rect x="2" y="2" width="60" height="60" rx="13" fill="#164e63"/>
+            <path d="M32 12 C 18 18, 18 28, 32 32 C 46 36, 46 46, 32 52" stroke="#06b6d4" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M32 12 C 46 18, 46 28, 32 32 C 18 36, 18 46, 32 52" stroke="#fb923c" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </svg>
+          <span>32 px</span>
+        </div>
+        <div class="logo-mini">
+          <svg viewBox="0 0 64 64" width="16" height="16">
+            <rect x="2" y="2" width="60" height="60" rx="13" fill="#164e63"/>
+            <path d="M32 12 C 18 18, 18 28, 32 32 C 46 36, 46 46, 32 52" stroke="#06b6d4" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M32 12 C 46 18, 46 28, 32 32 C 18 36, 18 46, 32 52" stroke="#fb923c" stroke-width="6" fill="none" stroke-linecap="round"/>
+          </svg>
+          <span>16 px</span>
+        </div>
+      </div>
+    </div>
+    <div class="desc"><b>Significado:</b> Helia (Helios) = sol griego, fuente de luz/energía. La <b>doble hélice</b> simboliza la mejora continua y la unión de dos flujos (entradas + salidas, oferta + demanda, planificación + ejecución). Color teal/cian + naranja = moderno tipo SaaS premium (Linear, Notion, Stripe).</div>
+    <div class="palette">
+      <span class="palette-label">Paleta</span>
+      <div class="swatch" style="background:#0a1f2b;"></div>
+      <div class="swatch" style="background:#164e63;"></div>
+      <div class="swatch" style="background:#06b6d4;"></div>
+      <div class="swatch" style="background:#fb923c;"></div>
+      <div class="swatch" style="background:#ffffff;"></div>
+    </div>
+    <div class="vote">↳ Lo más "tech moderno" · cian + ámbar es paleta SaaS premium</div>
+  </div>
+
+</div>
+
+<div class="footer">Dime el número (1-5) y, si quieres, una variación (otro color, ajustar el símbolo, otro nombre)</div>
+
+</body>
+</html>
