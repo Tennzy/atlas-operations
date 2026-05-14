@@ -1,4 +1,4 @@
-// PickingPro · data/salesOrders.js
+// ATLAS · data/salesOrders.js
 // Pedidos de venta (SO). Estado:
 //   draft → confirmed → in-picking → shipped → completed   (cancelled en cualquier momento)
 //

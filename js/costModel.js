@@ -1,4 +1,4 @@
-// PickingPro · costModel.js
+// ATLAS · costModel.js
 // Modelo de tiempo realista para picking.
 //
 // Diferencia entre:

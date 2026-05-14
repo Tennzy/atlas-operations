@@ -1,4 +1,4 @@
-// PickingPro · views/slotting.js
+// ATLAS · views/slotting.js
 // Optimizador de almacén: análisis ABC y recomendaciones de reubicación.
 //
 // Lógica:

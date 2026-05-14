@@ -1,4 +1,4 @@
-// PickingPro · staff.js
+// ATLAS · staff.js
 // Maestro de operarios persistido en localStorage.
 //
 // Expone:  window.PP.staffMgr = { list, add, update, remove, seedDefault, getActive }

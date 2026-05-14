@@ -1,4 +1,4 @@
-// PickingPro · views/login.js
+// ATLAS · views/login.js
 // Pantalla de login + first-run wizard si no hay usuarios.
 
 (function () {

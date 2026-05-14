@@ -1,4 +1,4 @@
-// PickingPro · views/queue.js
+// ATLAS · views/queue.js
 (function () {
   const PP = (window.PP = window.PP || {});
   const V = (PP.views = PP.views || {});

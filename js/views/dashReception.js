@@ -1,4 +1,4 @@
-// PickingPro · views/dashReception.js
+// ATLAS · views/dashReception.js
 // Dashboard del módulo Entradas (Recepción).
 (function () {
   const PP = (window.PP = window.PP || {});

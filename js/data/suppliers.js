@@ -1,4 +1,4 @@
-// PickingPro · data/suppliers.js
+// ATLAS · data/suppliers.js
 // Maestro de proveedores (módulo Compras).
 
 (function () {

@@ -1,4 +1,4 @@
-// PickingPro · orders.js
+// ATLAS · orders.js
 // Ingesta de pedidos desde CSV / Excel / texto manual.
 //
 // Expone:  window.PP.orders = {

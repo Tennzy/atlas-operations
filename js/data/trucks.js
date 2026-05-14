@@ -1,4 +1,4 @@
-// PickingPro · data/trucks.js
+// ATLAS · data/trucks.js
 // Camiones de entrada (recepción).
 //
 // Estados:

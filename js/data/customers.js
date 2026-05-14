@@ -1,4 +1,4 @@
-// PickingPro · data/customers.js
+// ATLAS · data/customers.js
 // Maestro de clientes (módulo Ventas).
 
 (function () {

@@ -1,4 +1,4 @@
-// PickingPro · export.js
+// ATLAS · export.js
 // Export de listas de picking en CSV y PDF.
 //
 // Expone:  window.PP.exporters = { downloadCsv, downloadPdf, buildCsv }

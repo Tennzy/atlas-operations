@@ -1,4 +1,4 @@
-// PickingPro · views/sales.js
+// ATLAS · views/sales.js
 // Pedidos de venta. Crear borrador → Confirmar (genera pedido en cola de picking) → ...
 
 (function () {

@@ -1,4 +1,4 @@
-// PickingPro · permissions.js
+// ATLAS · permissions.js
 // Matriz de roles y permisos. 7 roles fijos.
 //
 // Cada rol declara su lista de "scopes" (con comodines):

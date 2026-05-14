@@ -1,4 +1,4 @@
-// PickingPro · data/refs.js
+// ATLAS · data/refs.js
 // Maestro de REFERENCIAS (artículos), no confundir con ubicaciones físicas.
 //
 // Forma:

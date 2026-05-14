@@ -1,4 +1,4 @@
-// PickingPro Enterprise · app.js
+// ATLAS Operations · app.js
 // Orquestador principal: auth, router, modales, toasts, lifecycle.
 
 (function () {

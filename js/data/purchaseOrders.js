@@ -1,4 +1,4 @@
-// PickingPro · data/purchaseOrders.js
+// ATLAS · data/purchaseOrders.js
 // Pedidos de compra (PO). Estado:
 //   draft → confirmed → in-transit → received → completed   (cancelled en cualquier momento)
 //

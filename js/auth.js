@@ -1,4 +1,4 @@
-// PickingPro · auth.js
+// ATLAS · auth.js
 // Autenticación local: hash SHA-256, sesión persistente en localStorage,
 // first-run wizard si no hay usuarios.
 //

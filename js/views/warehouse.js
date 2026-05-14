@@ -1,4 +1,4 @@
-// PickingPro · views/warehouse.js
+// ATLAS · views/warehouse.js
 // Vista del almacén: canvas, controles de simulación, exportación.
 (function () {
   const PP = (window.PP = window.PP || {});

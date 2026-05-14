@@ -1,4 +1,4 @@
-// PickingPro · views/imports.js
+// ATLAS · views/imports.js
 // Importador universal Excel/CSV con mapeo de columnas configurable.
 //
 // Soporta 5 tipos de importación:

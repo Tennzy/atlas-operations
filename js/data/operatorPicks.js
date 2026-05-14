@@ -1,4 +1,4 @@
-// PickingPro · data/operatorPicks.js
+// ATLAS · data/operatorPicks.js
 // Histórico de picks individuales por operario para calcular eficiencia.
 //
 // Forma de un pick:

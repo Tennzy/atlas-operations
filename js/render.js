@@ -1,4 +1,4 @@
-// PickingPro · render.js
+// ATLAS · render.js
 // Renderizador del almacén en canvas. Dibuja el grid, estanterías, etiquetas
 // de pasillos/bloques, rutas de operarios (con color por operario), paradas
 // numeradas y posición animada de los operarios.

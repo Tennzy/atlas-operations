@@ -1,4 +1,4 @@
-// PickingPro · views/suppliers.js
+// ATLAS · views/suppliers.js
 (function () {
   const PP = (window.PP = window.PP || {});
   const V = (PP.views = PP.views || {});

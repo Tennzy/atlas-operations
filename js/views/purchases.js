@@ -1,4 +1,4 @@
-// PickingPro · views/purchases.js
+// ATLAS · views/purchases.js
 // Pedidos de compra. Crear borrador → Confirmar (genera camión) → Recibir → Completar.
 
 (function () {

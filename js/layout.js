@@ -1,4 +1,4 @@
-// PickingPro · layout.js
+// ATLAS · layout.js
 // Configuración dinámica del almacén. Genera el grid 2D, las funciones de
 // mapeo (aisle/ubic/height → coordenadas) y el formato de SKU.
 //

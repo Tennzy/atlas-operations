@@ -1,4 +1,4 @@
-// PickingPro · charts.js
+// ATLAS · charts.js
 // Gráficas en CSS puro (sin Chart.js para mantener bundle pequeño y offline-first).
 //
 // Expone:  window.PP.charts = { renderBars, renderColumns, renderDonut }

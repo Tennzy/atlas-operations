@@ -1,4 +1,4 @@
-// PickingPro · views/dashPurchases.js
+// ATLAS · views/dashPurchases.js
 (function () {
   const PP = (window.PP = window.PP || {});
   const V = (PP.views = PP.views || {});

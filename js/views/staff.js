@@ -1,4 +1,4 @@
-// PickingPro · views/staff.js
+// ATLAS · views/staff.js
 // Operarios + métricas de eficiencia calculadas automáticamente.
 
 (function () {

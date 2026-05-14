@@ -1,4 +1,4 @@
-// PickingPro · views/users.js
+// ATLAS · views/users.js
 // Admin de usuarios (solo rol Programador).
 
 (function () {

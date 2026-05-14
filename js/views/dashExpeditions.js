@@ -1,4 +1,4 @@
-// PickingPro · views/dashExpeditions.js
+// ATLAS · views/dashExpeditions.js
 // Dashboard del módulo Expediciones (picking de salida).
 (function () {
   const PP = (window.PP = window.PP || {});

@@ -1,4 +1,4 @@
-// PickingPro · operators.js
+// ATLAS · operators.js
 // Reparto de un pedido entre N operarios + optimización por operario.
 //
 // Estrategias:

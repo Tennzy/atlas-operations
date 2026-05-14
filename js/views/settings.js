@@ -1,4 +1,4 @@
-// PickingPro · views/settings.js
+// ATLAS · views/settings.js
 // Ajustes: layout, formato SKU, parámetros de coste de tiempo, slotting,
 // backup/restore, acerca de.
 

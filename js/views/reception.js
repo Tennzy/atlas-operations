@@ -1,4 +1,4 @@
-// PickingPro · views/reception.js
+// ATLAS · views/reception.js
 // Recepción de mercancía: cola de camiones, asignación de ubicaciones, ubicar.
 
 (function () {

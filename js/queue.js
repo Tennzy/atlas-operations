@@ -1,4 +1,4 @@
-// PickingPro · queue.js
+// ATLAS · queue.js
 // Cola de pedidos persistida.
 //
 // Estados: 'pending' | 'optimized' | 'running' | 'completed' | 'error'

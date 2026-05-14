@@ -1,4 +1,4 @@
-// PickingPro · engine.js
+// ATLAS · engine.js
 // Motor de optimización portado de la preview (validado con 1000+ tests Node).
 // A* sobre grid + Nearest Neighbor + 2-opt con doble punto de partida.
 //

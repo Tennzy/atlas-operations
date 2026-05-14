@@ -1,4 +1,4 @@
-// PickingPro · data/stock.js
+// ATLAS · data/stock.js
 // Stock por UBICACIÓN. Una ubicación está identificada por su SKU físico
 // (PS-AA-UUU-HH o PK-AA-UUU-HH).
 //

@@ -1,4 +1,4 @@
-// PickingPro · data/users.js
+// ATLAS · data/users.js
 // Usuarios del sistema. Contraseñas ya hasheadas (auth.js se encarga).
 //
 // Forma:

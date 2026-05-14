@@ -1,4 +1,4 @@
-// PickingPro · views/inventory.js
+// ATLAS · views/inventory.js
 // Vista de Inventario: ubicaciones físicas + stock real (si lo hay).
 // Sustituye al antiguo "Catálogo SKU".
 
